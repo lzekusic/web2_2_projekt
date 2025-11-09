@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>web2 2lab</title>
+</head>
+<body>
+  <header>
+    <h2>web2 - 2lab</h2>
+    <% if (user) { %>
+      <form action="/logout" method="post" style="display:inline;">
+        <button type="submit">Logout (<%= user.username %>)</button>
+      </form>
+    <% } %>
+  </header>
+
+  <main>
+    <h3>Reflected XSS</h3>
+    <p>Toggle vulnerability on or off: <strong><%= vulnerability? 'ENABLED' : 'SAFE' %></strong></p>
+
+    <div>
+      <p>Search results for:</p>
+      <div style="padding:8px; border:1px solid #ddd;">
+        <%- q %>
+      </div>
+    </div>
+
+    <p><a href="/">Back</a></p>
+  </main>
+
+  <script src="/main.js"></script>
+</body>
+</html>
